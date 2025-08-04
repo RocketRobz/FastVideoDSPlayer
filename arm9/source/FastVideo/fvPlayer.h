@@ -31,6 +31,7 @@ typedef struct
     int nextVramBlock;
     volatile int isRequesting;
     fv_header_t* fvHeader;
+    s32 yPos[2];
     int vblankPerFrame;
     u32 dlLength;
     int lateCount;

@@ -16,7 +16,8 @@ typedef struct
 {
     u32 signature;
     u16 width;
-    u16 height;
+    u8 height;
+    u8 interlaced;
     u32 fpsNum;
     u32 fpsDen;
     u16 audioRate;

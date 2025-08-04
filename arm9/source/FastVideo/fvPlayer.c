@@ -321,9 +321,11 @@ ITCM_CODE void fv_startPlayer(fv_player_t* player)
     REG_BG2PA = 256;
     REG_BG2PB = 0;
     REG_BG2PC = 0;
-    REG_BG2PD = 256;
+    REG_BG2PD = player->fvHeader->interlaced ? 128 : 256;
     REG_BG2X = 0;
-    REG_BG2Y = -((192 - player->fvHeader->height) >> 1) << 8;
+    player->yPos[0] = -((192 - (player->fvHeader->interlaced ? player->fvHeader->height*2 : player->fvHeader->height)) >> 1) << 8;
+    player->yPos[1] = player->yPos[0]-1;
+    REG_BG2Y = player->yPos[0];
 }
 
 static void startAudio(void)
@@ -445,6 +447,9 @@ ITCM_CODE void fv_updatePlayer(fv_player_t* player)
         else
         {
             player->curFrame++;
+            if (player->fvHeader->interlaced) {
+                REG_BG2Y = player->yPos[player->curFrame % 2];
+            }
             if (!player->stage3IsPFrame)
                 player->lastKeyFrame++;
         }
